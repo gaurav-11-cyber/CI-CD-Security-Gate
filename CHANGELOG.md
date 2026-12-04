@@ -17,6 +17,7 @@ Unslop is now a CI/CD security gate: slopsquatting detection plus vulnerabilitie
 
 ### Changed
 - The Action now runs the gate on every pull request (the path filter was removed so secrets are always checked) and stays quiet when there is nothing to report.
+- The minimum `requests` version is now 2.33.0, so an install cannot resolve to a release with known vulnerabilities.
 
 ## [0.2.0] - 2026-11-15
 
