@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "unslop"
+name = "ci-cd-security-gate"
 dynamic = ["version"]
 description = "Catch AI-hallucinated (slopsquatted) package names before they get installed."
 readme = "README.md"
@@ -33,9 +33,9 @@ dependencies = [
 dev = ["pytest>=9.0.3", "pyyaml>=6"]
 
 [project.urls]
-Homepage = "https://github.com/gaurav-11-cyber/Unslop"
-Issues = "https://github.com/gaurav-11-cyber/Unslop/issues"
-Changelog = "https://github.com/gaurav-11-cyber/Unslop/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/gaurav-11-cyber/CI-CD-Security-Gate"
+Issues = "https://github.com/gaurav-11-cyber/CI-CD-Security-Gate/issues"
+Changelog = "https://github.com/gaurav-11-cyber/CI-CD-Security-Gate/blob/main/CHANGELOG.md"
 
 [project.scripts]
 unslop = "unslop.cli:main"

@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Please report security problems privately through GitHub:
-**Security tab -> Report a vulnerability** (https://github.com/gaurav-11-cyber/Unslop/security/advisories/new).
+**Security tab -> Report a vulnerability** (https://github.com/gaurav-11-cyber/CI-CD-Security-Gate/security/advisories/new).
 Do not open a public issue for a vulnerability. This is a personal project, so replies are best effort.
 
 ## Supported versions

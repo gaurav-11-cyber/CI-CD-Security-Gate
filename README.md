@@ -2,7 +2,7 @@
 
 **A GitHub Action that checks what every pull request adds: AI-hallucinated (slopsquatted) dependencies, known vulnerabilities and leaked secrets. It publishes an SBOM and blocks the merge when your policy says so.**
 
-[![Tests](https://github.com/gaurav-11-cyber/Unslop/actions/workflows/tests.yml/badge.svg)](https://github.com/gaurav-11-cyber/Unslop/actions/workflows/tests.yml)
+[![Tests](https://github.com/gaurav-11-cyber/CI-CD-Security-Gate/actions/workflows/tests.yml/badge.svg)](https://github.com/gaurav-11-cyber/CI-CD-Security-Gate/actions/workflows/tests.yml)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
@@ -53,7 +53,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: gaurav-11-cyber/Unslop@v0.3.0
+      - uses: gaurav-11-cyber/CI-CD-Security-Gate@v0.3.0
 ```
 
 Inputs (all optional): `comment`, `fail-on-block`, `strict-docs`, `policy` (default `unslop.toml`), `vulnerabilities` (default `true`), `python-version`.
@@ -90,7 +90,7 @@ An expired waiver stops waiving. An advisory with no severity rating never block
 Requires Python 3.11 or newer.
 
 ```bash
-pip install git+https://github.com/gaurav-11-cyber/Unslop.git@v0.3.0
+pip install git+https://github.com/gaurav-11-cyber/CI-CD-Security-Gate.git@v0.3.0
 
 unslop gate requirements.txt package.json --base origin/main   # the full gate on what changed
 unslop scan requirements.txt                                   # slopsquatting check only
@@ -166,7 +166,7 @@ Other open-source projects tackle slopsquatting, including two named SlopGuard (
 ## Development
 
 ```bash
-git clone https://github.com/gaurav-11-cyber/Unslop.git && cd Unslop
+git clone https://github.com/gaurav-11-cyber/CI-CD-Security-Gate.git && cd Unslop
 python3 -m venv venv && source venv/bin/activate
 pip install -e ".[dev]"
 pytest -q                      # offline unit tests, including the Action's shell step

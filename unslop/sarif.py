@@ -7,7 +7,7 @@ from . import __version__
 from .report import safe_location, safe_name
 from .scanner import ScanReport
 
-INFO_URI = "https://github.com/gaurav-11-cyber/Unslop"
+INFO_URI = "https://github.com/gaurav-11-cyber/CI-CD-Security-Gate"
 RULE_ID = "UNSLOP001"
 RULES = [
     {"id": "UNSLOP001", "name": "SuspiciousDependency", "shortDescription": {"text": "Dependency may be AI-hallucinated or slopsquatted"},

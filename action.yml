@@ -1,4 +1,4 @@
-name: "Unslop"
+name: "CI/CD Security Gate"
 description: "CI/CD security gate for pull requests: slopsquatted dependencies, known vulnerabilities, secrets, SBOM and policy."
 author: "Gaurav Raj"
 branding:
