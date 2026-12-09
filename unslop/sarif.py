@@ -61,5 +61,5 @@ def to_sarif(reports: list[ScanReport], vulns=(), secrets=()) -> dict:
                                f"{s.name} added (value hidden, fingerprint {s.fingerprint}).", f"{s.file}:{s.line}", f"secret:{s.fingerprint}"))
     rules = [{**r, "helpUri": INFO_URI, "defaultConfiguration": {"level": "warning"}} for r in RULES]
     return {"$schema": "https://json.schemastore.org/sarif-2.1.0.json", "version": "2.1.0",
-            "runs": [{"tool": {"driver": {"name": "Unslop", "version": __version__, "informationUri": INFO_URI, "rules": rules}},
+            "runs": [{"tool": {"driver": {"name": "CI/CD Security Gate", "version": __version__, "informationUri": INFO_URI, "rules": rules}},
                       "results": results}]}

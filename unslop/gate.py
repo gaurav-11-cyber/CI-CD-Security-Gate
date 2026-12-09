@@ -106,7 +106,7 @@ def _decide(res: GateResult, policy: Policy, today: dt.date) -> None:
 
 
 def render_gate_markdown(res: GateResult) -> str:
-    out = [MARKER, "## Unslop CI/CD security gate", ""]
+    out = [MARKER, "## CI/CD Security Gate", ""]
     out.append(f"**BLOCKED** by {len(res.blockers)} policy violation(s)." if res.blockers else "**Passed.** No policy violations.")
     out.append("")
     sev = {}
@@ -139,7 +139,7 @@ def render_gate_markdown(res: GateResult) -> str:
     if res.reports:
         out.append(render_markdown(res.reports).replace(MARKER + "\n", "", 1))
     else:
-        out.append("_Unslop checks new dependencies, known vulnerabilities and secrets. A warning is a signal to verify, not proof of malice._")
+        out.append("_This gate checks new dependencies, known vulnerabilities and secrets. A warning is a signal to verify, not proof of malice._")
     return "\n".join(out)
 
 

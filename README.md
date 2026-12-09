@@ -1,4 +1,4 @@
-# Unslop: a CI/CD security gate for pull requests
+# CI/CD Security Gate: a security gate for pull requests
 
 **A GitHub Action that checks what every pull request adds: AI-hallucinated (slopsquatted) dependencies, known vulnerabilities and leaked secrets. It publishes an SBOM and blocks the merge when your policy says so.**
 
@@ -8,7 +8,7 @@
 
 ## What it does
 
-On every pull request, Unslop looks only at what changed and runs four checks. It then applies one policy and leaves one comment.
+On every pull request, the gate looks only at what changed and runs four checks. It then applies one policy and leaves one comment.
 
 | Check | What it looks for |
 |---|---|
@@ -34,7 +34,7 @@ AI coding assistants sometimes suggest packages that do not exist. A 2025 USENIX
 - `huggingface-cli`: a researcher registered a harmless placeholder for a name AI tools kept suggesting. It got 30,000+ real downloads in three months.
 - `react-codeshift`: a name an AI invented by merging two real packages. It spread through 237 repositories via agent skill files before a researcher claimed it defensively.
 
-Dependency scanners usually read only the dependency file. These names also travel through READMEs, setup scripts, Dockerfiles, CI files and AI agent instruction files, so Unslop reads those too. Alongside that, it covers the standard supply-chain checks (vulnerabilities, secrets, SBOM) in one gate with one policy.
+Dependency scanners usually read only the dependency file. These names also travel through READMEs, setup scripts, Dockerfiles, CI files and AI agent instruction files, so this gate reads those too. Alongside that, it covers the standard supply-chain checks (vulnerabilities, secrets, SBOM) in one gate with one policy.
 
 ## Quick start: GitHub Action
 
@@ -159,14 +159,14 @@ The slopsquatting rules were measured on a held-out split of 600 legitimate and 
 
 ## How this relates to GitHub's own features
 
-GitHub has its own secret scanning, Dependabot alerts, dependency review and SBOM export; what you get depends on your plan and on whether the repository is public. Unslop does not replace them. It sends its findings to GitHub's code scanning tab and to a pull request comment, and adds what those tools are not built for: AI-hallucinated or squatted package names, install commands in docs and agent files, and one policy with expiring waivers across every check.
+GitHub has its own secret scanning, Dependabot alerts, dependency review and SBOM export; what you get depends on your plan and on whether the repository is public. It does not replace them. It sends its findings to GitHub's code scanning tab and to a pull request comment, and adds what those tools are not built for: AI-hallucinated or squatted package names, install commands in docs and agent files, and one policy with expiring waivers across every check.
 
-Other open-source projects tackle slopsquatting, including two named SlopGuard (a Ruby one by Aditya Tiwari and a Python one), plus commercial tools such as Socket and Snyk. Unslop's emphasis is a pull request gate that combines the checks above, and a published evaluation with stated limits.
+Other open-source projects tackle slopsquatting, including two named SlopGuard (a Ruby one by Aditya Tiwari and a Python one), plus commercial tools such as Socket and Snyk. This project's emphasis is a pull request gate that combines the checks above, and a published evaluation with stated limits.
 
 ## Development
 
 ```bash
-git clone https://github.com/gaurav-11-cyber/CI-CD-Security-Gate.git && cd Unslop
+git clone https://github.com/gaurav-11-cyber/CI-CD-Security-Gate.git && cd CI-CD-Security-Gate
 python3 -m venv venv && source venv/bin/activate
 pip install -e ".[dev]"
 pytest -q                      # offline unit tests, including the Action's shell step

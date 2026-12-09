@@ -99,7 +99,7 @@ def test_sarif_structure_and_levels(monkeypatch, tmp_path):
     f.write_text("reqeusts\nzzz-not-a-real-pkg\n")
     s = to_sarif([scanner.scan_manifest(f)])
     run = s["runs"][0]
-    assert s["version"] == "2.1.0" and run["tool"]["driver"]["name"] == "Unslop"
+    assert s["version"] == "2.1.0" and run["tool"]["driver"]["name"] == "CI/CD Security Gate"
     assert {r["level"] for r in run["results"]} == {"error", "warning"}
     loc = run["results"][0]["locations"][0]["physicalLocation"]
     assert loc["region"]["startLine"] >= 1 and loc["artifactLocation"]["uri"].endswith("requirements.txt")

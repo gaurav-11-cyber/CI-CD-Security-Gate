@@ -66,7 +66,7 @@ runs:
         OUT="${RUNNER_TEMP:-/tmp}"
         fail() { echo "::error::$1"; echo "exit_code=2" >> "$GITHUB_OUTPUT"; exit 0; }
 
-        [ -n "$BASE_REF" ] || fail "Unslop must run on pull_request events."
+        [ -n "$BASE_REF" ] || fail "CI/CD Security Gate must run on pull_request events."
         if ! git rev-parse --verify --quiet "origin/${BASE_REF}" > /dev/null; then
           git fetch --no-tags --depth=50 origin "${BASE_REF}:refs/remotes/origin/${BASE_REF}" > /dev/null 2>&1
         fi
@@ -148,11 +148,11 @@ runs:
       run: |
         code="${EXIT_CODE:-2}"
         if [ "$code" = "2" ]; then
-          echo "::error::Unslop could not complete the scan. See the log above."
+          echo "::error::CI/CD Security Gate could not complete the scan. See the log above."
           exit 1
         fi
         if [ "$code" = "1" ] && [ "$FAIL_ON_BLOCK" = "true" ]; then
-          echo "::error::Unslop blocked one or more dependencies. See the pull request comment or job summary."
+          echo "::error::CI/CD Security Gate blocked one or more dependencies. See the pull request comment or job summary."
           exit 1
         fi
         exit 0

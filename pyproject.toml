@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ci-cd-security-gate"
 dynamic = ["version"]
-description = "Catch AI-hallucinated (slopsquatted) package names before they get installed."
+description = "A CI/CD security gate for pull requests: slopsquatting, known vulnerabilities, secrets, SBOM and one policy."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"

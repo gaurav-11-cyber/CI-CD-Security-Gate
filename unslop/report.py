@@ -47,7 +47,7 @@ def render_markdown(reports: list[ScanReport], errors: "list[tuple[str, str]] | 
     passed = sum(len(r.passed) for r in reports)
     checked = blocked + warned + passed
 
-    lines = [COMMENT_MARKER, "## Unslop dependency check", ""]
+    lines = [COMMENT_MARKER, "## CI/CD Security Gate: dependency check", ""]
     err_lines = []
     if errors:
         err_lines = ["", "### Could not scan", ""]
@@ -86,6 +86,6 @@ def render_markdown(reports: list[ScanReport], errors: "list[tuple[str, str]] | 
         lines.append("Passed: " + ", ".join(f"`{n}`" for n in clean))
         lines.append("")
 
-    lines.append("_Unslop checks new dependencies for AI-hallucinated (slopsquatted) names. "
+    lines.append("_This gate checks new dependencies for AI-hallucinated (slopsquatted) names. "
                  "A warning is a signal to verify the package, not proof of malware._")
     return "\n".join(lines + err_lines) + "\n"

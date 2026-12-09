@@ -25,7 +25,7 @@ from typing import Optional
 
 import requests
 
-USER_AGENT = "Unslop/0.1 (+https://github.com/gaurav-11-cyber/CI-CD-Security-Gate)"
+USER_AGENT = "CI-CD-Security-Gate/0.3 (+https://github.com/gaurav-11-cyber/CI-CD-Security-Gate)"
 TIMEOUT = 8  # seconds, keep scans fast enough for a CI gate
 
 

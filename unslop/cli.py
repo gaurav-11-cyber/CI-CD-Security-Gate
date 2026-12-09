@@ -8,7 +8,7 @@ cli.py
 Exit codes (so CI can tell the cases apart):
     0  nothing blocked
     1  at least one package blocked
-    2  Unslop could not run (bad git ref, unreadable manifest, ...)
+    2  CI/CD Security Gate could not run (bad git ref, unreadable manifest, ...)
 """
 
 from __future__ import annotations
@@ -44,7 +44,7 @@ def _plain(text: str) -> str:
 @click.group()
 @click.version_option(__version__, prog_name="unslop")
 def main():
-    """Unslop - catch AI-hallucinated (slopsquatted) package names before they get installed."""
+    """CI/CD Security Gate - catch AI-hallucinated (slopsquatted) package names before they get installed."""
     pass
 
 
@@ -174,7 +174,7 @@ def gate(files, base_ref, policy_path, md_out, json_out, sarif_out, sbom_out, gh
     except (PolicyError, GitError) as e:
         _fail(str(e))
         return
-    click.echo("Unslop CI/CD security gate")
+    click.echo("CI/CD Security Gate")
     click.echo("-" * 60)
     for rep in res.reports:
         for group, items in (("block", rep.blocked), ("warn", rep.warned)):
