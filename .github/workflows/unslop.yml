@@ -1,4 +1,4 @@
-name: Unslop
+name: CI/CD Security Gate
 
 # Scans dependencies ADDED in a pull request for AI-hallucinated (slopsquatted) names.
 # Uses `pull_request` (not `pull_request_target`) so code from forks never runs with secrets.

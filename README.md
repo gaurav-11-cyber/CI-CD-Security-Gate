@@ -39,7 +39,7 @@ Dependency scanners usually read only the dependency file. These names also trav
 ## Quick start: GitHub Action
 
 ```yaml
-name: Unslop
+name: CI/CD Security Gate
 on: pull_request
 permissions:
   contents: read
@@ -60,7 +60,7 @@ Inputs (all optional): `comment`, `fail-on-block`, `strict-docs`, `policy` (defa
 
 The Action uses `pull_request`, not `pull_request_target`, so code from forks never runs with your secrets. It stays quiet when a pull request has nothing to report.
 
-**To make a failed check actually stop merges**, require the Unslop check in your default branch's protection rules (Settings, then Rules). Findings appear in the code scanning tab when the repository is public or has GitHub Advanced Security.
+**To make a failed check actually stop merges**, require the CI/CD Security Gate check in your default branch's protection rules (Settings, then Rules). Findings appear in the code scanning tab when the repository is public or has GitHub Advanced Security.
 
 With the check required, a pull request that fails it cannot be merged:
 
