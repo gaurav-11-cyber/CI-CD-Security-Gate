@@ -87,7 +87,7 @@ An expired waiver stops waiving. An advisory with no severity rating never block
 
 ## Command line
 
-Requires Python 3.11 or newer.
+Requires Python 3.11 or newer. Install from GitHub as shown below. Do not run `pip install unslop`: that name on PyPI belongs to an unrelated project, and this tool is not published to PyPI.
 
 ```bash
 pip install git+https://github.com/gaurav-11-cyber/CI-CD-Security-Gate.git@v0.3.0
