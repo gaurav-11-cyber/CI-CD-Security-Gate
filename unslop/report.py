@@ -47,7 +47,7 @@ def render_markdown(reports: list[ScanReport], errors: "list[tuple[str, str]] | 
     passed = sum(len(r.passed) for r in reports)
     checked = blocked + warned + passed
 
-    lines = [COMMENT_MARKER, "## CI/CD Security Gate: dependency check", ""]
+    lines = [COMMENT_MARKER, "## Slopsquatting check", ""]
     err_lines = []
     if errors:
         err_lines = ["", "### Could not scan", ""]
