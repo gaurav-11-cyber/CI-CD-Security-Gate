@@ -2,6 +2,13 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.3.1] - 2026-12-10
+
+### Changed
+- The project is now called CI/CD Security Gate. The GitHub repository is `CI-CD-Security-Gate` and the package name is `ci-cd-security-gate`. The command line tool is still `unslop`.
+- The slopsquatting section of the pull request comment is now headed "Slopsquatting check", so it no longer repeats the comment title.
+- The README warns not to run `pip install unslop`, which is an unrelated package on PyPI.
+
 ## [0.3.0] - 2026-11-21
 
 Unslop is now a CI/CD security gate: slopsquatting detection plus vulnerabilities, secrets, an SBOM and a policy.

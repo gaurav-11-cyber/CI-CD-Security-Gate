@@ -53,7 +53,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: gaurav-11-cyber/CI-CD-Security-Gate@v0.3.0
+      - uses: gaurav-11-cyber/CI-CD-Security-Gate@v0.3.1
 ```
 
 Inputs (all optional): `comment`, `fail-on-block`, `strict-docs`, `policy` (default `unslop.toml`), `vulnerabilities` (default `true`), `python-version`.
@@ -90,7 +90,7 @@ An expired waiver stops waiving. An advisory with no severity rating never block
 Requires Python 3.11 or newer. Install from GitHub as shown below. Do not run `pip install unslop`: that name on PyPI belongs to an unrelated project, and this tool is not published to PyPI.
 
 ```bash
-pip install git+https://github.com/gaurav-11-cyber/CI-CD-Security-Gate.git@v0.3.0
+pip install git+https://github.com/gaurav-11-cyber/CI-CD-Security-Gate.git@v0.3.1
 
 unslop gate requirements.txt package.json --base origin/main   # the full gate on what changed
 unslop scan requirements.txt                                   # slopsquatting check only
