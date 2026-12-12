@@ -68,7 +68,7 @@ run("D26 --strict-docs = BLOCK", {"ci.yml": "steps:\n  - run: pip install reqeus
 run("E27 --only filter", {"requirements.txt": "requests\nreqeusts\n"}, ["scan", "requirements.txt", "--only", "requests"], 0, ["packages checked: 1"])
 run("E28 --no-fail-on-block", {"requirements.txt": "reqeusts\n"}, ["scan", "requirements.txt", "--no-fail-on-block"], 0, ["BLOCK"])
 def outputs(d, o):
-    json.loads((d / "r.json").read_text()); s = json.loads((d / "r.sarif").read_text()); assert s["version"] == "2.1.0"; assert "Unslop" in (d / "c.md").read_text()
+    json.loads((d / "r.json").read_text()); s = json.loads((d / "r.sarif").read_text()); assert s["version"] == "2.1.0"; assert "Slopsquatting check" in (d / "c.md").read_text()
 run("E29 json+markdown+sarif", {"requirements.txt": "reqeusts\n"}, ["scan", "requirements.txt", "--json", "r.json", "--markdown", "c.md", "--sarif", "r.sarif"], 1, check=outputs)
 def mk(d):
     git(d, "init", "-q", "-b", "main"); git(d, "add", "."); git(d, "commit", "-qm", "b")
