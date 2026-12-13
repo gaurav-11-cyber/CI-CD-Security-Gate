@@ -110,7 +110,7 @@ runs:
     - name: Upload SARIF to code scanning
       if: always() && steps.scan.outputs.sarif_file != '' && github.event.repository.private == false
       continue-on-error: true   # needs a public repository or GitHub Advanced Security
-      uses: github/codeql-action/upload-sarif@v3
+      uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
       with:
         sarif_file: ${{ steps.scan.outputs.sarif_file }}
         category: unslop
@@ -118,7 +118,7 @@ runs:
     - name: Post or update the pull request comment
       if: always() && inputs.comment == 'true' && steps.scan.outputs.comment_file != ''
       continue-on-error: true   # fork pull requests get a read-only token; the job summary still has the report
-      uses: actions/github-script@v7
+      uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
       env:
         COMMENT_FILE: ${{ steps.scan.outputs.comment_file }}
         FINDINGS: ${{ steps.scan.outputs.findings }}
